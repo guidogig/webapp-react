@@ -1,10 +1,13 @@
 import "./Layout.css";
-import { Header } from "./Header";
-import { Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 
 export const Layout = () => (
   <div className="layout">
-    <Header />
+    <header>
+      <nav>
+        <NavLink to="/">Index</NavLink>
+      </nav>
+    </header>
     <main>
       <Outlet />
     </main>

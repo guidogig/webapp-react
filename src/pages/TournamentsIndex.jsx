@@ -1,1 +1,7 @@
-export const TournamentsIndex = () => <>TournamentsIndex</>;
+import { Link } from "react-router";
+
+export const TournamentsIndex = () => (
+  <div className="tournament-index">
+    <Link to="/detail">Detail</Link>
+  </div>
+);
