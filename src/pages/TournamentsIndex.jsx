@@ -6,7 +6,7 @@ export const TournamentsIndex = () => {
   useEffect(() => {
     console.log("tournaments index effect");
     axios
-      .get("http://localhost:3000/tournaments/")
+      .get("/mtgapi/tournaments/")
       .then(res => console.log("tournaments:", res.data))
       .catch(err => console.error("tournaments:", err));
   }, []);
