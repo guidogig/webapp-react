@@ -11,10 +11,13 @@ const TournamentCard = props => {
       <div className="cover">
         <img src={`/mtgapi/covers/${props.tournament.cover_image}`} alt="tournament_cover_image" />
       </div>
-      <div className="name">{props.tournament.name}</div>
-      <div className="format">{props.tournament.format}</div>
-      <div className="date-label">{date}</div>
-      <div className="time-label">{time}</div>
+      <p className="name">{props.tournament.name}</p>
+      <p className="format">Formato: {props.tournament.format}</p>
+      <p className="date-label">{date}</p>
+      <p className="time-label">{time}</p>
+      <div className="detail">
+        <Link to={`/${props.tournament.id}`}>Dettagli</Link>
+      </div>
     </div>
   );
 };

@@ -8,7 +8,7 @@ export const App = () => (
   <Routes>
     <Route element={<Layout />}>
       <Route index element={<TournamentsIndex />} />
-      <Route path="/detail" element={<TournamentDetail />} />
+      <Route path="/:id" element={<TournamentDetail />} />
     </Route>
   </Routes>
 );

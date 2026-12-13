@@ -1,7 +1,10 @@
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 
-export const TournamentDetail = () => (
-  <div className="tournament-detail">
-    <p>TournamentIndex</p>
-  </div>
-);
+export const TournamentDetail = () => {
+  const { id } = useParams();
+  return (
+    <div className="tournament-detail">
+      <p>{`Id torneo: ${id}`}</p>
+    </div>
+  );
+};

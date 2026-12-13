@@ -6,8 +6,9 @@ export const Layout = () => (
     <header>
       <h2>MTG League</h2>
       <nav>
-        <NavLink to="/">Index</NavLink>
-        <NavLink to="/detail">Detail</NavLink>
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/Nav2">Nav2</NavLink>
+        <NavLink to="/Nav3">Nav3</NavLink>
       </nav>
     </header>
     <main>
