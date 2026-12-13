@@ -9,11 +9,16 @@ a {
   text-decoration: none;
 }
 
-a.active {
-  text-decoration: underline;
+body {
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
 }
 
 #root {
   height: 100dvh;
   background-color: whitesmoke;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
 }

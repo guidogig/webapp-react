@@ -2,18 +2,42 @@
   height: 100%;
   display: grid;
   grid-template-rows: auto 1fr;
+  color: #ede6d6;
 }
 
 .layout > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2a241b;
   padding: 0.5rem 1rem;
-  border-bottom: 1px solid lightgray;
+  border-bottom: 3px solid #876240;
+}
+
+.layout > header > h2 {
+  color: #ede6d6;
 }
 
 .layout > header > nav {
+  color: #b5aa93;
   display: flex;
   gap: 0.5rem;
 }
 
+.layout > header > nav > .active {
+  color: #ede6d6;
+  border-bottom: 3px solid #8db8d4;
+}
+
+.layout > header > nav > a {
+  border-block: 3px solid transparent;
+}
+
+.layout > header > nav > a:hover {
+  border-bottom: 3px solid #8db8d4;
+}
+
 .layout > main {
   overflow: auto;
+  background-color: #0d1217;
 }
