@@ -2,16 +2,22 @@ import "./TournamentsIndex.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import axios from "axios";
+import { getDateTime } from "../utils/getDateTime.js";
 
-const TournamentCard = props => (
-  <div className="tournament-card">
-    <img src={props.tournament.cover_image} alt="tournament_cover_image" />
-    <div className="name">{props.tournament.name}</div>
-    <div className="format">{props.tournament.format}</div>
-    <div className="date-label">{props.tournament.starts_at}</div>
-    <div className="time-label">{props.tournament.starts_at}</div>
-  </div>
-);
+const TournamentCard = props => {
+  const { date, time } = getDateTime(props.tournament.starts_at);
+  return (
+    <div className="tournament-card">
+      <div className="cover">
+        <img src={`/mtgapi/covers/${props.tournament.cover_image}`} alt="tournament_cover_image" />
+      </div>
+      <div className="name">{props.tournament.name}</div>
+      <div className="format">{props.tournament.format}</div>
+      <div className="date-label">{date}</div>
+      <div className="time-label">{time}</div>
+    </div>
+  );
+};
 
 export const TournamentsIndex = () => {
   const [tournaments, setTournaments] = useState([]);
