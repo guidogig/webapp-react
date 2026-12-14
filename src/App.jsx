@@ -1,14 +1,14 @@
 import "./App.css";
 import { Routes, Route } from "react-router";
-import { TournamentsIndex } from "./pages/TournamentsIndex";
+import { TournamentsIndex } from "./pages/TournamentsIndex/TournamentsIndex";
 import { TournamentDetail } from "./pages/TournamentDetail";
 import { Layout } from "./layout/Layout";
 
 export const App = () => (
   <Routes>
-    <Route element={<Layout />}>
+    <Route path="/tournaments" element={<Layout />}>
       <Route index element={<TournamentsIndex />} />
-      <Route path="/:id" element={<TournamentDetail />} />
+      <Route path="/tournaments/:id" element={<TournamentDetail />} />
     </Route>
   </Routes>
 );

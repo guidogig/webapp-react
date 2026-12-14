@@ -1,3 +1,21 @@
+:root {
+  color-scheme: dark;
+
+  /* Da scansione dorso */
+  --bg: #0d1217; /* nero del bordo: sfondo della pagina */
+  --surface: #2a241b; /* cornice in ombra: card, pannelli, sidebar */
+  --surface-raised: #3f3829; /* cornice: modali, righe, input */
+  --border: #655a44; /* cornice in luce: bordi e separatori */
+  --accent: #876240; /* marrone dell'ovale: badge ed evidenziazioni */
+  --primary: #4d7389; /* azzurro della scritta Magic: pulsanti principali */
+  --primary-hover: #375868; /* azzurro in ombra: pulsanti al passaggio del mouse */
+
+  /* Testi e link per la leggibilità */
+  --link: #8db8d4; /* azzurro chiaro: link e focus, sottolineature voci attive */
+  --text: #ede6d6; /* pergamena: testo principale, titolo app, voce attiva */
+  --text-muted: #b5aa93; /* testo secondario: note, didascalie, voci menu inattive */
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -15,6 +33,35 @@ a {
 
 img {
   width: 100%;
+}
+
+button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  /* pointer-events: none; */
 }
 
 #root {

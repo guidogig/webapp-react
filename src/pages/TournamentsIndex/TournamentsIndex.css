@@ -1,0 +1,15 @@
+.tournament-index {
+  padding: 1rem;
+}
+
+.tournament-index > p.subtitle {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.tournament-index > .tournaments-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}

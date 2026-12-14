@@ -1,0 +1,47 @@
+.tournament-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+}
+
+.tournament-card:hover {
+  background-color: var(--border);
+  border: 2px solid var(--text-muted);
+}
+
+.tournament-card > .cover {
+  width: 100%;
+  max-width: 2800px;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+}
+
+.tournament-card > .cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 1rem;
+}
+
+.tournament-card > .name {
+  font-size: 1.3rem;
+  font-weight: bolder;
+}
+
+.tournament-card > .format {
+  font-weight: lighter;
+}
+
+.tournament-card > .format ~ p {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* gufetto lobotomizzato :) */
+.tournament-card > * + * {
+  margin-top: auto;
+}

@@ -2,31 +2,31 @@
   height: 100%;
   display: grid;
   grid-template-rows: auto 1fr;
-  color: #ede6d6;
+  color: var(--text);
 }
 
 .layout > header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #2a241b;
+  background-color: var(--surface);
   padding: 0.5rem 1rem;
-  border-bottom: 3px solid #876240;
+  border-bottom: 3px solid var(--accent);
 }
 
 .layout > header > h2 {
-  color: #ede6d6;
+  color: var(--text);
 }
 
 .layout > header > nav {
-  color: #b5aa93;
+  color: var(--text-muted);
   display: flex;
   gap: 0.5rem;
 }
 
 .layout > header > nav > .active {
-  color: #ede6d6;
-  border-bottom: 3px solid #8db8d4;
+  color: var(--text);
+  border-bottom: 3px solid var(--link);
 }
 
 .layout > header > nav > a {
@@ -34,10 +34,10 @@
 }
 
 .layout > header > nav > a:hover {
-  border-bottom: 3px solid #8db8d4;
+  border-bottom: 3px solid var(--link);
 }
 
 .layout > main {
   overflow: auto;
-  background-color: #0d1217;
+  background-color: var(--bg);
 }
