@@ -6,7 +6,6 @@ import { TournamentCard } from "./TournamentCard.jsx";
 export const TournamentsIndex = () => {
   const [tournaments, setTournaments] = useState([]);
   useEffect(() => {
-    console.log("tournaments index effect");
     axios
       .get("/mtgapi/tournaments/")
       .then(res => setTournaments(res.data))
