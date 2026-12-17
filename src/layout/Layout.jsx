@@ -1,10 +1,12 @@
 import "./Layout.css";
-import { NavLink, Outlet } from "react-router";
+import { Link, NavLink, Outlet } from "react-router";
 
 export const Layout = () => (
   <div className="layout">
     <header>
-      <h2>MTG League</h2>
+      <Link to="/tournaments">
+        <h2>MTG League</h2>
+      </Link>
       <nav>
         <NavLink to="/tournaments">Home</NavLink>
         <NavLink to="/Nav2">Nav2</NavLink>
