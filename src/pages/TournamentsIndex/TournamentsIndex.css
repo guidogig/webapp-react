@@ -1,5 +1,8 @@
 .tournament-index {
+  display: flex;
+  flex-direction: column;
   padding: 1rem;
+  height: 100%;
 }
 
 .tournament-index > p.subtitle {
@@ -12,4 +15,11 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
+}
+
+.tournament-index .loader-container {
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
 }
