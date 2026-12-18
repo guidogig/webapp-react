@@ -1,0 +1,5 @@
+.tournament-size {
+  align-self: flex-end;
+  color: var(--text-muted);
+  font-size: inherit;
+}
