@@ -1,0 +1,21 @@
+.tournament-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+}
+
+.tournament-table th,
+.tournament-table td {
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.tournament-table tbody tr:hover {
+  background-color: var(--accent);
+}
+
+.tournament-table thead {
+  font-size: 1.2rem;
+  background: var(--surface-raised);
+}

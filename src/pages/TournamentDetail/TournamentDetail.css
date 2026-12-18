@@ -1,21 +1,3 @@
 .tournament-detail {
   padding: 1.5rem 0.5rem;
 }
-
-.registrations-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1.5rem;
-}
-
-.registrations-table th,
-.registrations-table td {
-  padding: 0.6rem 0.8rem;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-}
-
-.registrations-table thead {
-  font-size: 1.2rem;
-  background: var(--surface-raised);
-}
