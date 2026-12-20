@@ -77,7 +77,7 @@ export const RegistrationForm = props => {
         </label>
         <label>
           Posizione:
-          <input type="number" name="ranking" value={state.ranking ?? ""} onChange={handleChange} />
+          <input type="number" name="ranking" value={state.ranking ?? ""} min={0} onChange={handleChange} />
         </label>
         <label>
           Vittorie:
