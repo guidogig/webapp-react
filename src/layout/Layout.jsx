@@ -5,7 +5,7 @@ import { Link, NavLink, Outlet } from "react-router";
 import { Loader } from "../components/Loader";
 
 export const Layout = () => {
-  const global = useGlobal();
+  const { loader, breadcrumb } = useGlobal();
 
   let content = null;
 
@@ -14,8 +14,12 @@ export const Layout = () => {
       <header>
         <nav>
           <NavLink to="/tournaments">Home</NavLink>
-          <NavLink to="/Nav2">Nav2</NavLink>
-          <NavLink to="/Nav3">Nav3</NavLink>
+          {breadcrumb.tournamentName && (
+            <span className="breadcrumb">
+              {" > "}
+              {breadcrumb.tournamentName}
+            </span>
+          )}
         </nav>
         <Link to="/tournaments">
           <h2>MTG League</h2>
@@ -23,11 +27,12 @@ export const Layout = () => {
       </header>
       <main>
         <Outlet />
-        {global.state.step === "loading" && (
+        {loader.state.step === "loading" && (
           <div className="loader-container">
             <Loader />
           </div>
         )}
+        {loader.state.step === "error" && <div className="error">{loader.state.message}</div>}
       </main>
     </div>
   );

@@ -9,28 +9,29 @@ import axios from "axios";
 
 export const TournamentDetail = () => {
   const { id } = useParams();
-  const global = useGlobal();
+  const { loader, breadcrumb } = useGlobal();
   const [tournament, setTournament] = useState(null);
 
   const loadTournament = () => {
-    global.loading();
+    loader.loading();
 
     axios
       .get(`/mtgapi/tournaments/${id}`)
       .then(res => {
-        global.success();
+        loader.success();
         setTournament(res.data);
+        breadcrumb.tournament(res.data.name);
       })
       .catch(err => {
         const message = "error fetching tournament data";
-        global.error(message);
+        loader.error(message);
         console.error(message, err);
       });
   };
 
   useEffect(loadTournament, [id]);
 
-  if (global.state.step !== "idle") return null;
+  if (loader.state.step !== "idle") return null;
 
   return (
     <div className="tournament-detail container">

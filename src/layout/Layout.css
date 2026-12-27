@@ -33,6 +33,10 @@
   border-block: 3px solid transparent;
 }
 
+.layout > header > nav > .breadcrumb {
+  border-block: 3px solid transparent;
+}
+
 .layout > header > nav > a:hover {
   border-bottom: 3px solid var(--link);
 }

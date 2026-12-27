@@ -5,25 +5,26 @@ import { TournamentCard } from "./TournamentCard.jsx";
 import { useGlobal } from "../../GlobalContext.jsx";
 
 export const TournamentsIndex = () => {
-  const global = useGlobal();
+  const { loader, breadcrumb } = useGlobal();
   const [tournaments, setTournaments] = useState(null);
   useEffect(() => {
-    global.loading();
+    loader.loading();
+    breadcrumb.clear();
 
     axios
       .get("/mtgapi/tournaments/")
       .then(res => {
-        global.success();
+        loader.success();
         setTournaments(res.data);
       })
       .catch(err => {
         const msg = "loading tournaments failed";
-        global.error(msg);
+        loader.error(msg);
         console.error(msg, err);
       });
   }, []);
 
-  if (global.state.step !== "idle") return null;
+  if (loader.state.step !== "idle") return null;
 
   return (
     <div className="tournament-index container">
