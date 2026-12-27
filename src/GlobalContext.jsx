@@ -6,7 +6,7 @@ export const GlobalProvider = props => {
   const [state, setState] = useState({ step: "init" });
 
   const loading = () => setState({ step: "loading" });
-  const error = err => setState({ step: "error", err });
+  const error = message => setState({ step: "error", message });
   const success = data => setState({ step: "success", data });
 
   useEffect(() => console.log(state), [state]);
