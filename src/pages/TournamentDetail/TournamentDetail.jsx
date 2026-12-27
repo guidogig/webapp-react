@@ -14,6 +14,10 @@ export const TournamentDetail = () => {
 
   const loadTournament = () => {
     loader.loading();
+    if (Number.isNaN(Number(id))) {
+      loader.error("page not found");
+      return;
+    }
 
     axios
       .get(`/mtgapi/tournaments/${id}`)
@@ -23,9 +27,10 @@ export const TournamentDetail = () => {
         breadcrumb.tournament(res.data.name);
       })
       .catch(err => {
-        const message = "error fetching tournament data";
+        const isNotFound = err.status === 404;
+        const message = isNotFound ? "404 tournament not found" : "error fetching tournament data";
         loader.error(message);
-        console.error(message, err);
+        console.log(err);
       });
   };
 
