@@ -6,6 +6,7 @@ const idleLoaderState = { step: "idle" };
 export const GlobalProvider = props => {
   const [loaderState, setLoaderState] = useState(idleLoaderState);
   const [breadcrumbState, setBreadcrumbState] = useState(null);
+  const [toastState, setToastState] = useState(null);
 
   const loader = {
     state: loaderState,
@@ -20,7 +21,16 @@ export const GlobalProvider = props => {
     clear: () => setBreadcrumbState(null),
   };
 
-  return <GlobalContext value={{ loader, breadcrumb }}>{props.children}</GlobalContext>;
+  const toast = {
+    message: toastState,
+    raise: message => {
+      setToastState(message);
+      setTimeout(() => setToastState(null), 5000);
+    },
+    clear: () => setToastState(null),
+  };
+
+  return <GlobalContext value={{ loader, breadcrumb, toast }}>{props.children}</GlobalContext>;
 };
 
 export const useGlobal = () => useContext(GlobalContext);

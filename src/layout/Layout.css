@@ -53,3 +53,31 @@
   justify-content: center;
   align-items: center;
 }
+
+.layout .toast-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  justify-content: center;
+  align-items: end;
+  padding-bottom: 1rem;
+}
+
+.layout .toast-overlay .toast {
+  position: relative;
+  padding: 0.5rem;
+  background-color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+.layout .toast-overlay button {
+  border: none;
+  background-color: transparent;
+  border-radius: calc(infinity * 1px);
+}
+/* @keyframes toastIn {
+  from{
+    transform: translateY(-100%);
+  }
+  
+} */

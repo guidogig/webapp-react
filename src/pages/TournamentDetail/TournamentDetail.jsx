@@ -9,10 +9,10 @@ import axios from "axios";
 
 export const TournamentDetail = () => {
   const { id } = useParams();
-  const { loader, breadcrumb } = useGlobal();
+  const { loader, breadcrumb, toast } = useGlobal();
   const [tournament, setTournament] = useState(null);
 
-  const loadTournament = () => {
+  const loadTournament = registrationPublished => {
     loader.loading();
     if (Number.isNaN(Number(id))) {
       loader.error("page not found");
@@ -25,6 +25,9 @@ export const TournamentDetail = () => {
         loader.success();
         setTournament(res.data);
         breadcrumb.tournament(res.data.name);
+        if (registrationPublished) {
+          toast.raise("Registrazione completata");
+        }
       })
       .catch(err => {
         const isNotFound = err.status === 404;
@@ -34,7 +37,7 @@ export const TournamentDetail = () => {
       });
   };
 
-  useEffect(loadTournament, [id]);
+  useEffect(() => loadTournament(false), [id]);
 
   if (loader.state.step !== "idle") return null;
 
@@ -42,7 +45,7 @@ export const TournamentDetail = () => {
     <div className="tournament-detail container">
       {tournament && <TournamentCard tournament={tournament} />}
       {tournament && <TournamentTable tournament={tournament} />}
-      <RegistrationForm tournament_id={id} onRegistrationSuccess={loadTournament} />
+      <RegistrationForm tournament_id={id} onRegistrationSuccess={() => loadTournament(true)} />
     </div>
   );
 };

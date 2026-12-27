@@ -5,7 +5,7 @@ import { Link, NavLink, Outlet } from "react-router";
 import { Loader } from "../components/Loader";
 
 export const Layout = () => {
-  const { loader, breadcrumb } = useGlobal();
+  const { loader, breadcrumb, toast } = useGlobal();
 
   let content = null;
 
@@ -34,6 +34,14 @@ export const Layout = () => {
         )}
         {loader.state.step === "error" && <div className="error">{loader.state.message}</div>}
       </main>
+      {toast.message && (
+        <div className="toast-overlay">
+          <div className="toast">
+            {toast.message}
+            <button onClick={() => toast.clear()}>❌</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
