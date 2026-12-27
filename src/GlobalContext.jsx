@@ -10,8 +10,6 @@ export const GlobalProvider = props => {
   const success = () => setState(idleState);
   const error = message => setState({ step: "error", message });
 
-  useEffect(() => console.log("global state update", state), [state]);
-
   return <GlobalContext value={{ state, loading, error, success }}>{props.children}</GlobalContext>;
 };
 
