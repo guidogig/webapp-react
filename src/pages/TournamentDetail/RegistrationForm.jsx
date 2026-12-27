@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./RegistrationForm.css";
 import axios from "axios";
 import { useParams } from "react-router";
+import { useGlobal } from "../../GlobalContext";
 
 const formInit = {
   player_id: "",
@@ -15,6 +16,7 @@ export const RegistrationForm = props => {
   /* l'id del torneo lo otteniamo destrutturando l'oggetto che esce da useParams(), stessa cosa di:
   const params = useParams()
   const tournament_id = params.id */
+  const { loader } = useGlobal();
   const { id: tournament_id } = useParams();
   const [players, setPlayers] = useState([]);
   useEffect(() => {
@@ -28,7 +30,7 @@ export const RegistrationForm = props => {
 
   const handleSubmit = e => {
     e.preventDefault();
-
+    loader.loading();
     const stringRanking = state.ranking;
     const rankingValue = stringRanking === "" || stringRanking === null ? null : Number(stringRanking);
 
